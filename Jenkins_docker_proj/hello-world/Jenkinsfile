@@ -4,19 +4,14 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo 'Checking out source code'
+                echo 'Source code checked out successfully'
             }
         }
 
-        stage('Build') {
+        stage('Check Tools') {
             steps {
-                echo 'Building Java application'
-            }
-        }
-
-        stage('Test') {
-            steps {
-                echo 'Running application tests'
+                sh 'java -version'
+                sh 'mvn -version'
             }
         }
     }
