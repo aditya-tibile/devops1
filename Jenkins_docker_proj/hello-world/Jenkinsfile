@@ -24,18 +24,20 @@ pipeline {
                 sh 'mvn -f Jenkins_docker_proj/hello-world/pom.xml clean package'
             }
         }
+
         stage('Archive Artifact') {
             steps {
                 archiveArtifacts artifacts: 'Jenkins_docker_proj/hello-world/webapp/target/*.war',
-                         fingerprint: true
-    }
-}
-      stage('Docker Build') {
-        steps {
-            sh '''
-                docker build -t regapp:latest Jenkins_docker_proj/hello-world/
-                 '''
-    }
-}
+                                 fingerprint: true
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh '''
+                    docker build -t regapp:latest Jenkins_docker_proj/hello-world/
+                '''
+            }
+        }
     }
 }
