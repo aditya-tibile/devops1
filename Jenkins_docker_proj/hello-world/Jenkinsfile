@@ -12,14 +12,21 @@ pipeline {
         stage('Check Tools') {
             steps {
                 sh 'java -version'
+                sh 'mvn -version'   
+                sh 'java -version'
                 sh 'mvn -version'
+                sh 'which java'
+                sh 'which javac'
+                sh 'javac -version'
+                sh 'echo $JAVA_HOME'
+}
             }
-        }
+        
 
         stage('Build') {
             steps {
                 sh 'mvn -f Jenkins_docker_proj/hello-world/pom.xml clean package'
             }
         }
+    
     }
-}
