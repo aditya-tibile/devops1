@@ -2,6 +2,7 @@ pipeline {
     agent { label 'ubuntu-agent' }
 
     stages {
+
         stage('Checkout') {
             steps {
                 echo 'Source code checked out successfully'
@@ -12,6 +13,12 @@ pipeline {
             steps {
                 sh 'java -version'
                 sh 'mvn -version'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'mvn -f Jenkins_docker_proj/hello-world/pom.xml clean package'
             }
         }
     }
