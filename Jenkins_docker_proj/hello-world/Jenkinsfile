@@ -51,5 +51,25 @@ pipeline {
                     '''
             }
         }
+        stage('Docker Push') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'harbor-creds',
+                    usernameVariable: 'HARBOR_USER',
+                    passwordVariable: 'HARBOR_PASS'
+        )])  {
+                sh '''
+                    echo "$HARBOR_PASS" | docker login issplharbor.vcf.corp \
+                    -u "$HARBOR_USER" --password-stdin
+
+                    docker tag regapp:latest issplharbor.vcf.corp/test/regapp:latest
+
+                    docker push issplharbor.vcf.corp/test/regapp:latest
+
+                    docker logout issplharbor.vcf.corp
+                    '''
+            }
+        }
+    }
     }
 }
