@@ -1,5 +1,5 @@
 pipeline {
-    agent { label 'Built-InNode' }
+    agent { label 'Built-In Node' }
 
     stages {
         stage('Checkout') {
