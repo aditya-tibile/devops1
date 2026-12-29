@@ -39,5 +39,17 @@ pipeline {
                 '''
             }
         }
+        stage('Docker Deploy') {
+            steps {
+                sh '''
+                    docker rm -f regapp-container || true
+
+                    docker run -d \
+                    --name regapp-container \
+                    -p 8081:8080 \
+                    regapp:latest
+                    '''
+            }
+        }
     }
 }
