@@ -2,6 +2,12 @@
 pipeline {
     agent { label 'ubuntu-agent' }
 
+    environment{
+        APP_NAME = 'todo-app'
+        environment = 'devlopment'
+        version = '1.1'
+    }
+
     parameters {
         choice(
             name: 'ACTION',
@@ -25,6 +31,9 @@ pipeline {
                 sh 'which javac'
                 sh 'javac -version'
                 sh 'echo $JAVA_HOME'
+                echo "Application: ${env.APP_NAME}"
+                echo "enviornment: ${env.environment}"
+                echo "version: ${env.version}"
             }
         }
 
