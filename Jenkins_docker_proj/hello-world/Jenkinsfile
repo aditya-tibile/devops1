@@ -1,5 +1,14 @@
+
 pipeline {
-    agent any
+    agent { label 'ubuntu-agent' }
+
+    parameters {
+        choice(
+            name: 'ACTION',
+            choices: ['BUILD_ONLY', 'BUILD_AND_DEPLOY'],
+            description: 'Choose whether to deploy the application'
+        )
+    }
 
     stages {
         stage('Checkout') {
@@ -34,42 +43,26 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh '''
-                    docker build -t regapp:latest Jenkins_docker_proj/hello-world/
-                '''
+                sh 'docker build -t regapp:latest Jenkins_docker_proj/hello-world/'
             }
         }
+
         stage('Docker Deploy') {
+            when {
+                expression {
+                    params.ACTION == 'BUILD_AND_DEPLOY'
+                }
+            }
             steps {
                 sh '''
                     docker rm -f regapp-container || true
 
                     docker run -d \
-                    --name regapp-container \
-                    -p 8081:8080 \
-                    regapp:latest
-                    '''
+                        --name regapp-container \
+                        -p 8081:8080 \
+                        regapp:latest
+                '''
             }
         }
-        stage('Docker Push') {
-            steps {
-                withCredentials([usernamePassword(
-                    credentialsId: 'harbor-creds',
-                    usernameVariable: 'HARBOR_USER',
-                    passwordVariable: 'HARBOR_PASS'
-        )])  {
-                sh '''
-                    echo "$HARBOR_PASS" | docker login issplharbor.vcf.corp \
-                    -u "$HARBOR_USER" --password-stdin
-
-                    docker tag regapp:latest issplharbor.vcf.corp/test/regapp:latest
-
-                    docker push issplharbor.vcf.corp/test/regapp:latest
-
-                    docker logout issplharbor.vcf.corp
-                    '''
-            }
-        }
-    }
     }
 }
